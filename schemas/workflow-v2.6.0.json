@@ -89,6 +89,10 @@
         "$ref": "#/definitions/block"
       },
       "description": "List of workflow blocks"
+    },
+    "on_error": {
+      "type": "string",
+      "description": "Global error handler script path (called when any block fails)"
     }
   },
   "definitions": {
@@ -240,6 +244,10 @@
                 }
               ],
               "description": "If true, skip Claude API call (pre script handles everything). If string, path to custom script."
+            },
+            "error": {
+              "type": "string",
+              "description": "Per-block error handler script path"
             }
           },
           "description": "Logic phase scripts"
