@@ -64,4 +64,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install build
-      - run: PYTHONPATH=. scripts/check-wheel.sh
+      - run: scripts/check-wheel.sh

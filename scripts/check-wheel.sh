@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 python -m build --wheel --outdir "$work/dist" >/dev/null
 python -m venv "$work/venv"
 "$work/venv/bin/pip" install -q "$work"/dist/*.whl
-version=$(python -c "import rein; print(rein.__version__)")
+version=$(sed -n "s/^__version__ = \"\(.*\)\"/\1/p" rein/__init__.py)
 
 cd "$work"
 test "$(venv/bin/rein-orchestrator --version)" = "rein $version"
