@@ -1,5 +1,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dklymentiev/rein-orchestrator/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![dklymentiev/rein-orchestrator MCP server](https://glama.ai/mcp/servers/dklymentiev/rein-orchestrator/badges/score.svg)](https://glama.ai/mcp/servers/dklymentiev/rein-orchestrator)
 [![Tests](https://github.com/dklymentiev/rein-orchestrator/actions/workflows/test.yml/badge.svg)](https://github.com/dklymentiev/rein-orchestrator/actions/workflows/test.yml)
 
 # Rein
