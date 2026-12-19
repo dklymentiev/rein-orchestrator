@@ -592,7 +592,7 @@ def _write_flow(tmp_path, **overrides):
 
 class TestSchema:
     def test_validator_accepts_a_3_4_0_flow_with_time_budgets(self, tmp_path):
-        from models.validator import ValidationEngine
+        from rein.validation.validator import ValidationEngine
 
         result = ValidationEngine().validate_workflow(_write_flow(tmp_path), cross_reference_check=False)
 
@@ -600,13 +600,13 @@ class TestSchema:
         assert not [w for w in result.warnings if "Unknown schema version" in str(w)]
 
     def test_validator_accepts_seconds_as_a_number(self, tmp_path):
-        from models.validator import ValidationEngine
+        from rein.validation.validator import ValidationEngine
 
         path = _write_flow(tmp_path, time_budget=3600, blocks=[{"name": "draft", "prompt": "write", "time_budget": 90}])
         assert ValidationEngine().validate_workflow(path, cross_reference_check=False).is_valid
 
     def test_validator_still_accepts_a_3_3_0_flow(self, tmp_path):
-        from models.validator import ValidationEngine
+        from rein.validation.validator import ValidationEngine
 
         path = _write_flow(
             tmp_path, schema_version="3.3.0", time_budget=None, blocks=[{"name": "draft", "prompt": "w"}]
@@ -615,13 +615,13 @@ class TestSchema:
 
     @pytest.mark.parametrize("bad", [["30m"], {"minutes": 30}, 1.5])
     def test_validator_rejects_a_time_budget_of_the_wrong_type(self, tmp_path, bad):
-        from models.validator import ValidationEngine
+        from rein.validation.validator import ValidationEngine
 
         path = _write_flow(tmp_path, blocks=[{"name": "draft", "prompt": "write", "time_budget": bad}])
         assert not ValidationEngine().validate_workflow(path, cross_reference_check=False).is_valid
 
     def test_registry_names_3_4_0_as_the_current_schema(self):
-        from models.validator import ValidationEngine
+        from rein.validation.validator import ValidationEngine
 
         engine = ValidationEngine()
         assert engine.registry["current_version"] == "3.4.0"
@@ -629,7 +629,9 @@ class TestSchema:
         assert engine.check_version_compatibility("3.3.0")[0] is True
 
     def test_the_3_3_0_schema_file_is_left_as_it_was(self):
-        schemas = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schemas")
+        schemas = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rein", "validation", "schemas"
+        )
         with open(os.path.join(schemas, "workflow-v3.3.0.json")) as f:
             old = json.load(f)
         with open(os.path.join(schemas, "workflow-v3.4.0.json")) as f:

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-12-18
+
+### Added
+
+- Rein is on PyPI: `pip install rein-orchestrator`, with `[anthropic]`, `[openai]` or `[all]` for the provider you use. The command is still `rein`.
+- `rein --mcp` runs the MCP server over stdio, and the base install includes it, so `uvx rein-orchestrator --mcp` is enough to connect an AI client. `rein-mcp` works as before.
+- README setup for Claude Code, Claude Desktop, Cursor and VS Code.
+
+### Changed
+
+- Installing Rein adds one Python package, `rein`. Before, it also installed packages named `models` and `schemas`, which could clash with yours. If you imported them, use `rein.validation` instead.
+
+### Fixed
+
+- `run_workflow` of the MCP server started the workflow on the same input the AI client writes to, so the workflow could swallow the client's next messages. The workflow now gets an empty input.
+- `run_workflow` returned an empty error when a workflow did not pass validation. The answer now includes what Rein printed, with the reason.
+
 ## [3.4.1] - 2026-10-11
 
 ### Fixed

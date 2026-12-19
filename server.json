@@ -1,0 +1,69 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dklymentiev/rein-orchestrator",
+  "title": "Rein",
+  "description": "Run teams of AI agents from YAML workflows: list, start and follow them from your client.",
+  "repository": {
+    "url": "https://github.com/dklymentiev/rein-orchestrator",
+    "source": "github"
+  },
+  "version": "3.5.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "rein-orchestrator",
+      "version": "3.5.0",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "anthropic",
+          "isRepeated": true
+        },
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "openai",
+          "isRepeated": true
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "REIN_AGENTS_DIR",
+          "description": "Folder with your specialists, teams and flows",
+          "isRequired": true,
+          "format": "filepath"
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "description": "Key for workflows that use Claude",
+          "isSecret": true
+        },
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "Key for workflows that use OpenAI",
+          "isSecret": true
+        },
+        {
+          "name": "OPENROUTER_API_KEY",
+          "description": "Key for workflows that use OpenRouter",
+          "isSecret": true
+        },
+        {
+          "name": "OLLAMA_URL",
+          "description": "Address of Ollama, for local models"
+        }
+      ]
+    }
+  ]
+}

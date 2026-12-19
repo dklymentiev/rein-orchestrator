@@ -236,7 +236,7 @@ class ConfigLoader:
             pkg_logger: Optional logging.Logger for warnings
         """
         try:
-            from models.validator import ValidationEngine
+            from rein.validation.validator import ValidationEngine
 
             engine = ValidationEngine()
             result = engine.validate_workflow(Path(workflow_file), cross_reference_check=True)

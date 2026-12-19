@@ -13,8 +13,8 @@ import tempfile
 import pytest
 from pydantic import ValidationError as PydanticValidationError
 
-from models.workflow import BlockConfig, InputFieldConfig, WorkflowConfig
 from rein.orchestrator import ProcessManager
+from rein.validation.workflow import BlockConfig, InputFieldConfig, WorkflowConfig
 
 # ---------------------------------------------------------------------------
 # InputFieldConfig

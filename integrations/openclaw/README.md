@@ -12,7 +12,7 @@ This package provides:
 ## Requirements
 
 - Node.js >= 18
-- Python >= 3.10 with Rein installed (`pip install ".[all]"` in a clone of the Rein repository)
+- Python >= 3.10 with Rein installed (`pip install "rein-orchestrator[all]"`)
 - At least one AI provider configured (ANTHROPIC_API_KEY, OPENAI_API_KEY, etc.)
 
 ## Installation

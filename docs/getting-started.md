@@ -18,27 +18,18 @@ YAML workflows. No Python code required.
 
 Pick the provider you want to use:
 
-Rein is installed from its GitHub repository (it is not on PyPI):
-
-```bash
-git clone https://github.com/dklymentiev/rein-orchestrator.git
-cd rein-orchestrator
-```
-
-Then pick the provider you want to use:
-
 ```bash
 # Anthropic Claude (recommended)
-pip install ".[anthropic]"
+pip install "rein-orchestrator[anthropic]"
 
 # OpenAI GPT
-pip install ".[openai]"
+pip install "rein-orchestrator[openai]"
 
 # All providers
-pip install ".[all]"
+pip install "rein-orchestrator[all]"
 
 # Ollama -- no extra SDK needed, just core
-pip install .
+pip install rein-orchestrator
 ```
 
 Verify it installed:
@@ -308,12 +299,12 @@ Use these in block prompts to pass data between blocks:
 
 **`rein: command not found`**
 Make sure the pip install directory is on your PATH. Try `python -m rein --help`
-as a fallback, or re-install from the repository folder with
-`pip install --user ".[anthropic]"`.
+as a fallback, or re-install with
+`pip install --user "rein-orchestrator[anthropic]"`.
 
 **`Python 3.10+ required` / syntax errors on import**
 Rein requires Python 3.10 or later. Check with `python3 --version`. If you have
-multiple Python versions, use `python3.10 -m pip install ".[anthropic]"`.
+multiple Python versions, use `python3.10 -m pip install "rein-orchestrator[anthropic]"`.
 
 **`API key not found` / authentication errors**
 Verify your key is exported in the current shell:
@@ -470,7 +461,7 @@ Run it every minute from cron or the timer in `deploy/`. See Time Budgets in the
 
 ### Full Schema
 
-See `schemas/workflow-v3.4.0.json` for the complete JSON Schema specification. `schemas/registry.json` lists every schema version and what it added.
+See `rein/validation/schemas/workflow-v3.4.0.json` for the complete JSON Schema specification. `registry.json` next to it lists every schema version and what it added.
 
 ## Next steps
 

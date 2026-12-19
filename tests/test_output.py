@@ -250,7 +250,7 @@ class TestMetadata:
 
     def test_metadata_in_pydantic_config(self):
         """Workflow metadata field should be accepted"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = {
             "schema_version": "3.3.0",
@@ -266,7 +266,7 @@ class TestMetadata:
 
     def test_metadata_optional(self):
         """Metadata should be optional (absent = None)"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = {
             "schema_version": "3.3.0",
@@ -279,7 +279,7 @@ class TestMetadata:
 
     def test_metadata_arbitrary_fields(self):
         """Metadata should accept arbitrary extra fields"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = {
             "schema_version": "3.3.0",

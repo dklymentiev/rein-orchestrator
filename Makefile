@@ -11,13 +11,13 @@ test:  ## Run tests with coverage
 	pytest --cov=rein --cov-report=term-missing --tb=short -q
 
 lint:  ## Run ruff linter
-	ruff check rein/ models/
+	ruff check rein/
 
 format:  ## Run ruff formatter
-	ruff format rein/ models/ tests/
+	ruff format rein/ tests/
 
 format-check:  ## Check formatting without changes
-	ruff format --check rein/ models/ tests/
+	ruff format --check rein/ tests/
 
 typecheck:  ## Run mypy type checker
 	mypy rein/

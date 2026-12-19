@@ -31,7 +31,8 @@ htmlcov/
 
 # Temporary outputs
 *.json
-!schemas/*.json
+!rein/validation/schemas/*.json
+!server.json
 !integrations/**/*.json
 
 # Logs

@@ -55,13 +55,13 @@ console = get_console()
 
 # Import validation engine (Phase 1: Schema validation)
 try:
-    from models.validator import ValidationEngine  # noqa: F401
+    from rein.validation.validator import ValidationEngine  # noqa: F401
 
     HAS_VALIDATION = True
 except ImportError:
     import warnings
 
-    warnings.warn("models.validator not found - workflow schema validation disabled", stacklevel=2)
+    warnings.warn("rein.validation could not be imported - workflow schema validation disabled", stacklevel=2)
     HAS_VALIDATION = False
 
 

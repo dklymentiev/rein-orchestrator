@@ -1,5 +1,5 @@
 """
-Rein Models Package
+Workflow and team validation.
 
 Provides:
 - Pydantic models for workflow and team validation

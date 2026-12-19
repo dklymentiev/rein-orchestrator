@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: pip
     directory: "/"
+    # The ranges in pyproject.toml are for users: widen them when a new major is out, do not raise the minimum.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     labels:

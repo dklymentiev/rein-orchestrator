@@ -120,14 +120,14 @@ class TestPydanticBlockConfig:
 
     def test_phase_accepts_large_values(self):
         """Phase should accept values up to 1000 (not limited to 10)"""
-        from models.workflow import BlockConfig as PydanticBlock
+        from rein.validation.workflow import BlockConfig as PydanticBlock
 
         block = PydanticBlock(name="late_phase", prompt="test", phase=50)
         assert block.phase == 50
 
     def test_routing_field(self):
         """Block with routing dict"""
-        from models.workflow import BlockConfig as PydanticBlock
+        from rein.validation.workflow import BlockConfig as PydanticBlock
 
         block = PydanticBlock(name="gate", prompt="evaluate", routing={"revise": "fix_block", "_default": "next_block"})
         assert block.routing["revise"] == "fix_block"
@@ -135,8 +135,8 @@ class TestPydanticBlockConfig:
 
     def test_logic_error_handler(self):
         """Block with per-block error handler"""
-        from models.workflow import BlockConfig as PydanticBlock
-        from models.workflow import LogicConfig
+        from rein.validation.workflow import BlockConfig as PydanticBlock
+        from rein.validation.workflow import LogicConfig
 
         block = PydanticBlock(
             name="risky", prompt="deploy", logic=LogicConfig(pre="logic/pre.py", error="logic/rollback.py")
@@ -145,15 +145,15 @@ class TestPydanticBlockConfig:
 
     def test_logic_custom_string(self):
         """logic.custom as script path string"""
-        from models.workflow import BlockConfig as PydanticBlock
-        from models.workflow import LogicConfig
+        from rein.validation.workflow import BlockConfig as PydanticBlock
+        from rein.validation.workflow import LogicConfig
 
         block = PydanticBlock(name="custom_block", prompt="x", logic=LogicConfig(custom="logic/my-script.py"))
         assert block.logic.custom == "logic/my-script.py"
 
     def test_agent_field(self):
         """Block with agent identity for step mode"""
-        from models.workflow import BlockConfig as PydanticBlock
+        from rein.validation.workflow import BlockConfig as PydanticBlock
 
         block = PydanticBlock(name="draft", prompt="write", agent="writer")
         assert block.agent == "writer"
@@ -174,7 +174,7 @@ class TestWorkflowConfig:
 
     def test_default_max_runs_accepted(self):
         """default_max_runs should be accepted at workflow level"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = self._minimal_workflow(default_max_runs=5)
         w = WorkflowConfig(**data)
@@ -182,7 +182,7 @@ class TestWorkflowConfig:
 
     def test_extra_fields_ignored(self):
         """Unknown workflow-level fields should be ignored (not rejected)"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = self._minimal_workflow(some_future_field="test", another_field=42)
         w = WorkflowConfig(**data)  # should not raise
@@ -190,7 +190,7 @@ class TestWorkflowConfig:
 
     def test_block_extra_fields_rejected(self):
         """Unknown block-level fields should still be rejected"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = self._minimal_workflow()
         data["blocks"][0]["unknown_field"] = "oops"
@@ -199,7 +199,7 @@ class TestWorkflowConfig:
 
     def test_on_error_field(self):
         """on_error global error handler accepted"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = self._minimal_workflow(on_error="logic/notify.py")
         w = WorkflowConfig(**data)
@@ -207,7 +207,7 @@ class TestWorkflowConfig:
 
     def test_readable_outputs(self):
         """readable_outputs field"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = self._minimal_workflow(readable_outputs=True)
         w = WorkflowConfig(**data)
@@ -215,7 +215,7 @@ class TestWorkflowConfig:
 
     def test_backward_compat_old_schema(self):
         """Old schema_version 2.5.3 workflows still validate"""
-        from models.workflow import WorkflowConfig
+        from rein.validation.workflow import WorkflowConfig
 
         data = {
             "schema_version": "2.5.3",

@@ -71,6 +71,7 @@ def main():
         help="Check every task for an exceeded time budget and fail those over it, then exit (for cron or a timer)",
     )
     parser.add_argument("--state", metavar="TASK_DIR", help="Print full workflow state as JSON (blocks, edges, events)")
+    parser.add_argument("--mcp", action="store_true", help="Run as an MCP server over stdio, for AI clients")
     parser.add_argument("--run-task", metavar="TASK_ID", help="Execute specific task (used internally by daemon)")
 
     args = parser.parse_args()
@@ -86,6 +87,14 @@ def main():
 
         exit_code = execute_task(args.run_task, args.agents_dir)
         sys.exit(exit_code)
+
+    # Handle --mcp mode (an MCP client talks to this process over stdin/stdout)
+    if args.mcp:
+        os.environ["REIN_AGENTS_DIR"] = args.agents_dir
+        from rein.mcp_server import mcp
+
+        mcp.run(transport="stdio")
+        sys.exit(0)
 
     # Handle --daemon mode
     if args.daemon:

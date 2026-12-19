@@ -2,17 +2,16 @@
 Rein MCP Server - Expose Rein workflows as MCP tools.
 
 Run via stdio (Claude Desktop, Cursor, Claude Code):
-    python -m rein.mcp_server
+    rein-mcp
 
 Or via SSE for web clients:
-    python -m rein.mcp_server --sse --port 8100
+    rein-mcp --sse --port 8100
 
 Configure in Claude Desktop (claude_desktop_config.json):
     {
       "mcpServers": {
         "rein": {
-          "command": "python",
-          "args": ["-m", "rein.mcp_server"],
+          "command": "rein-mcp",
           "env": {
             "ANTHROPIC_API_KEY": "<YOUR_API_KEY>",
             "REIN_AGENTS_DIR": "/path/to/agents"
@@ -229,7 +228,9 @@ def run_workflow(
     env = {**os.environ, "PYTHONUNBUFFERED": "1"}
 
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=600, env=env)
+        # Over stdio our stdin carries the MCP protocol, and the engine reads commands from its own stdin:
+        # sharing it would let the workflow swallow the client's next messages.
+        result = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=600, env=env)
 
         # Find run directory from output
         run_dir = ""
@@ -266,6 +267,8 @@ def run_workflow(
         }
         if result.returncode != 0:
             response["stderr"] = result.stderr[-2000:] if result.stderr else ""
+            # The engine prints why it refused a workflow to stdout.
+            response["stdout"] = result.stdout[-2000:]
 
         return json.dumps(response, indent=2, default=str)
 

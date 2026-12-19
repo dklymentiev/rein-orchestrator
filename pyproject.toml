@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 authors = [
     {name = "Dmytro Klymentiev"},
 ]
-keywords = ["ai", "agents", "workflow", "orchestrator", "multi-agent", "yaml", "llm"]
+keywords = ["ai", "agents", "workflow", "orchestrator", "multi-agent", "yaml", "llm", "mcp"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -32,6 +32,7 @@ dependencies = [
     "requests>=2.28.0",
     "jsonschema>=4.0.0",
     "pydantic>=2.0.0",
+    "mcp>=1.23.0,<2",
 ]
 
 [project.optional-dependencies]
@@ -39,7 +40,7 @@ anthropic = ["anthropic>=0.40.0"]
 openai = ["openai>=1.0.0"]
 all = ["anthropic>=0.40.0", "openai>=1.0.0"]
 daemon = ["websockets>=12.0"]
-mcp = ["mcp>=1.0.0,<2"]
+mcp = []  # kept so that older install commands still work; the base install has it
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
@@ -47,11 +48,11 @@ dev = [
     "anthropic>=0.40.0",
     "openai>=1.0.0",
     "websockets>=12.0",
-    "mcp>=1.0.0,<2",
 ]
 
 [project.scripts]
 rein = "rein.cli:main"
+rein-orchestrator = "rein.cli:main"  # the package name, so `uvx rein-orchestrator` works
 rein-mcp = "rein.mcp_server:main"
 
 [project.urls]
@@ -64,11 +65,11 @@ Issues = "https://github.com/dklymentiev/rein-orchestrator/issues"
 version = {attr = "rein.__version__"}
 
 [tool.setuptools.packages.find]
-include = ["rein", "rein.*", "models", "models.*", "schemas"]
-exclude = ["rein-v1-archive*", "tests*"]
+include = ["rein", "rein.*"]
 
 [tool.setuptools.package-data]
-schemas = ["*.json"]
+"rein.validation" = ["schemas/*.json"]
+rein = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

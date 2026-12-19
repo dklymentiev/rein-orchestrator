@@ -1,8 +1,10 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dklymentiev/rein-orchestrator/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Tests](https://github.com/dklymentiev/rein-orchestrator/actions/workflows/test.yml/badge.svg)](https://github.com/dklymentiev/rein-orchestrator/actions/workflows/test.yml)
 
 # Rein
+
+<!-- mcp-name: io.github.dklymentiev/rein-orchestrator -->
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=oWEwLg9uCdU">
@@ -72,15 +74,14 @@ The point isn't "the AI figures it out." The point is a clear process, encoded i
 
 ```bash
 # Install
-git clone https://github.com/dklymentiev/rein-orchestrator.git
-cd rein-orchestrator
-pip install ".[anthropic]"
+pip install "rein-orchestrator[anthropic]"
 
 # Set your API key
 export ANTHROPIC_API_KEY=sk-...
 
-# Run the hello-world example
-cd examples/01-hello-world
+# Get the examples and run the first one
+git clone https://github.com/dklymentiev/rein-orchestrator.git
+cd rein-orchestrator/examples/01-hello-world
 rein --agents-dir ./agents workflow.yaml --no-ui
 ```
 
@@ -93,7 +94,9 @@ rein --agents-dir ./agents workflow.yaml --no-ui
 # Result: /tmp/rein-runs/run-20260321/write/outputs/result.json
 ```
 
-For a step-by-step tutorial that walks you through creating specialists, teams, and workflows from scratch, see the **[Getting Started Guide](docs/getting-started.md)**.
+To use Rein from Claude, Cursor or VS Code, see [MCP Server](#mcp-server).
+
+For a step-by-step tutorial that walks you through creating specialists, teams, and workflows from scratch, see the **[Getting Started Guide](https://github.com/dklymentiev/rein-orchestrator/blob/main/docs/getting-started.md)**.
 
 ## How It Works
 
@@ -155,11 +158,11 @@ Five progressive examples in the `examples/` directory:
 
 | # | Example | Pattern | What you learn |
 |---|---------|---------|----------------|
-| 01 | [hello-world](examples/01-hello-world/) | 1 specialist | Basics: specialist, team, workflow |
-| 02 | [code-review](examples/02-code-review/) | 2 sequential | Dependencies and data flow |
-| 03 | [research-team](examples/03-research-team/) | 3 parallel + 1 | Fan-out / fan-in pattern |
-| 04 | [deliberation](examples/04-deliberation/) | 3-phase debate | Cross-review and multi-phase |
-| 05 | [conditional](examples/05-conditional/) | Branching + loops | if/else, revision loops, max_runs |
+| 01 | [hello-world](https://github.com/dklymentiev/rein-orchestrator/tree/main/examples/01-hello-world/) | 1 specialist | Basics: specialist, team, workflow |
+| 02 | [code-review](https://github.com/dklymentiev/rein-orchestrator/tree/main/examples/02-code-review/) | 2 sequential | Dependencies and data flow |
+| 03 | [research-team](https://github.com/dklymentiev/rein-orchestrator/tree/main/examples/03-research-team/) | 3 parallel + 1 | Fan-out / fan-in pattern |
+| 04 | [deliberation](https://github.com/dklymentiev/rein-orchestrator/tree/main/examples/04-deliberation/) | 3-phase debate | Cross-review and multi-phase |
+| 05 | [conditional](https://github.com/dklymentiev/rein-orchestrator/tree/main/examples/05-conditional/) | Branching + loops | if/else, revision loops, max_runs |
 
 ```bash
 # Try any example
@@ -170,31 +173,19 @@ rein --agents-dir ./agents workflow.yaml --no-ui
 
 ## Installation
 
-Rein is installed from this repository; it is not published on PyPI.
-
 ```bash
-git clone https://github.com/dklymentiev/rein-orchestrator.git
-cd rein-orchestrator
-
 # Core (picks provider from environment). Ollama, OpenRouter and gateway
 # providers use the `requests` library of the base install -- nothing more needed.
-pip install .
+pip install rein-orchestrator
 
 # Optional extras -- add the ones you use
-pip install ".[anthropic]"   # Claude (anthropic SDK)
-pip install ".[openai]"      # GPT (openai SDK)
-pip install ".[all]"         # Both SDK-based providers (anthropic + openai)
-pip install ".[daemon]"      # Daemon mode (WebSocket support)
-pip install ".[mcp]"         # MCP server (Claude Desktop, Cursor, Claude Code)
+pip install "rein-orchestrator[anthropic]"   # Claude (anthropic SDK)
+pip install "rein-orchestrator[openai]"      # GPT (openai SDK)
+pip install "rein-orchestrator[all]"         # Both SDK-based providers (anthropic + openai)
+pip install "rein-orchestrator[daemon]"      # Daemon mode (WebSocket support)
 ```
 
-Without cloning, pip can install straight from GitHub; extras go in brackets:
-
-```bash
-pip install "rein-orchestrator[anthropic] @ git+https://github.com/dklymentiev/rein-orchestrator"
-```
-
-For development:
+The command is `rein`. For development, in a clone of this repository:
 
 ```bash
 pip install -e ".[dev]"
@@ -458,33 +449,56 @@ prompt: |
 
 Rein includes an MCP (Model Context Protocol) server, so you can run workflows directly from Claude Desktop, Cursor, Claude Code, or any MCP-compatible client.
 
+The examples use [uv](https://docs.astral.sh/uv/), which downloads and starts Rein by itself. `REIN_AGENTS_DIR` is the folder with your `specialists/`, `teams/` and `flows/`. Give it the key of the provider your workflows use.
+
+### Claude Code
+
 ```bash
-pip install ".[mcp]"
+claude mcp add rein \
+  -e REIN_AGENTS_DIR=/path/to/your/agents \
+  -e ANTHROPIC_API_KEY=sk-ant-... \
+  -- uvx --from "rein-orchestrator[all]" rein-mcp
 ```
 
 ### Claude Desktop / Cursor
 
-Add to your `claude_desktop_config.json`:
+Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "rein": {
-      "command": "rein-mcp",
+      "command": "uvx",
+      "args": ["--from", "rein-orchestrator[all]", "rein-mcp"],
       "env": {
-        "ANTHROPIC_API_KEY": "sk-ant-...",
-        "REIN_AGENTS_DIR": "/path/to/your/agents"
+        "REIN_AGENTS_DIR": "/path/to/your/agents",
+        "ANTHROPIC_API_KEY": "sk-ant-..."
       }
     }
   }
 }
 ```
 
-### Claude Code
+### VS Code
 
-```bash
-claude mcp add rein -- rein-mcp
+Add to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "rein": {
+      "command": "uvx",
+      "args": ["--from", "rein-orchestrator[all]", "rein-mcp"],
+      "env": {
+        "REIN_AGENTS_DIR": "/path/to/your/agents",
+        "ANTHROPIC_API_KEY": "sk-ant-..."
+      }
+    }
+  }
+}
 ```
+
+If Rein is already installed with pip, the command is just `rein-mcp`.
 
 ### Available Tools
 
@@ -496,6 +510,7 @@ claude mcp add rein -- rein-mcp
 | `run_workflow` | Execute a workflow synchronously and return results |
 | `create_task` | Create an async task for the daemon |
 | `task_status` | Check task progress (block-level detail) |
+| `flow_state` | Full state of a task: blocks, links between them, events |
 | `list_tasks` | List recent tasks with status |
 
 The MCP server also supports SSE and streamable-http transports:
@@ -589,7 +604,7 @@ blocks:
       _default: review
 ```
 
-A value is a number of seconds or a number with a unit: `90s`, `30m`, `2h`, `1d`. The fields are part of schema version 3.4.0 (`schemas/workflow-v3.4.0.json`).
+A value is a number of seconds or a number with a unit: `90s`, `30m`, `2h`, `1d`. The fields are part of schema version 3.4.0 ([workflow-v3.4.0.json](https://github.com/dklymentiev/rein-orchestrator/blob/main/rein/validation/schemas/workflow-v3.4.0.json)).
 
 - **Block budget** is counted per attempt, from the moment the block first runs. A block that routes back to itself is still in the same attempt. When another block sends the work back, a new attempt starts with a full budget.
 - **Run budget** is counted from the start of the run and never restarts, so revision loops cannot extend it. A flow that declares `schema_version: "3.4.0"` or newer and sets no `time_budget` gets 24 hours. Older flows have no run budget unless they set one.
@@ -610,7 +625,7 @@ Run it every minute from cron or from the timer in `deploy/` (`rein-sweep.timer`
 
 ## CLI and Directory Structure
 
-For the full CLI reference and directory layout, see [docs/getting-started.md](docs/getting-started.md).
+For the full CLI reference and directory layout, see [docs/getting-started.md](https://github.com/dklymentiev/rein-orchestrator/blob/main/docs/getting-started.md).
 
 Quick reference:
 
@@ -642,9 +657,9 @@ rein --daemon --agents-dir ./agents        # Daemon mode
 
 ## Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines.
+We welcome contributions! Please see [CONTRIBUTING.md](https://github.com/dklymentiev/rein-orchestrator/blob/main/CONTRIBUTING.md) for development setup and guidelines.
 
-For security issues, please see [SECURITY.md](SECURITY.md).
+For security issues, please see [SECURITY.md](https://github.com/dklymentiev/rein-orchestrator/blob/main/SECURITY.md).
 
 This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md).
 
