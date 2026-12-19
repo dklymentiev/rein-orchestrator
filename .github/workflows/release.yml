@@ -20,7 +20,7 @@ jobs:
         python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       # tests/test_package.py checks that every file names one version; here it must be the tag.
@@ -37,7 +37,7 @@ jobs:
       id-token: write # PyPI trusted publishing
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -q build && python -m build
